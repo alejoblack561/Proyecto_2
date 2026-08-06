@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de Administración · Finanzas</title>
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white app-navbar mb-4">
+    <div class="container-fluid px-3 px-md-4">
+      <span class="navbar-brand fw-bold">💰 Finanzas · Administración</span>
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-muted small">Hola, <strong data-user-name>Administrador</strong></span>
+        <button class="btn btn-outline-danger btn-sm" data-action="logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-3 px-md-4 pb-5">
+    <ul class="nav nav-pills nav-section-tabs mb-4 gap-2" id="admin-tabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-admin-resumen" type="button">Resumen global</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-admin-usuarios" type="button">Usuarios</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-admin-alertas" type="button">Alertas de presupuesto</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- RESUMEN GLOBAL -->
+      <div class="tab-pane fade show active" id="tab-admin-resumen">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+          <p class="text-muted small mb-0">Datos del mes de <strong id="admin-month-label"></strong>. Esta vista es de solo lectura: el administrador no modifica la información personal de otros usuarios.</p>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-success btn-sm" id="btn-export-excel">📊 Exportar a Excel</button>
+            <button type="button" class="btn btn-outline-danger btn-sm" id="btn-export-pdf">📄 Exportar a PDF</button>
+          </div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card summary-card h-100">
+              <div class="card-body">
+                <div class="text-muted small">Usuarios registrados</div>
+                <div class="h4 mb-0" id="admin-total-users">0</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card summary-card h-100">
+              <div class="card-body">
+                <div class="text-muted small">Ingresos totales</div>
+                <div class="h4 mb-0 text-success" id="admin-total-income">$0.00</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card summary-card h-100">
+              <div class="card-body">
+                <div class="text-muted small">Gastos totales</div>
+                <div class="h4 mb-0 text-danger" id="admin-total-expense">$0.00</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card summary-card h-100">
+              <div class="card-body">
+                <div class="text-muted small">Balance global</div>
+                <div class="h4 mb-0" id="admin-total-balance">$0.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-lg-7">
+            <div class="card table-card h-100">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Ingresos y gastos por usuario</h2>
+                <div class="chart-container">
+                  <canvas id="chart-global-users"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="card table-card h-100 border-0">
+              <div class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                <div class="display-6">⚠️</div>
+                <div class="text-muted small">Usuarios que excedieron su presupuesto este mes</div>
+                <div class="display-6 fw-bold text-danger" id="admin-users-over-budget">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USUARIOS -->
+      <div class="tab-pane fade" id="tab-admin-usuarios">
+        <div class="card table-card">
+          <div class="card-body">
+            <h2 class="h6 fw-bold mb-3">Información de todos los usuarios</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Ingresos</th>
+                    <th>Gastos</th>
+                    <th>Balance</th>
+                    <th>Movimientos</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTAS -->
+      <div class="tab-pane fade" id="tab-admin-alertas">
+        <div class="card table-card">
+          <div class="card-body">
+            <h2 class="h6 fw-bold mb-3">Usuarios que excedieron el presupuesto mensual</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Presupuesto</th>
+                    <th>Gastado</th>
+                    <th>% Consumido</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-alerts-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/chartjs/chart.umd.js"></script>
+  <script src="assets/vendor/xlsx/xlsx.full.min.js"></script>
+  <script src="assets/vendor/jspdf/jspdf.umd.min.js"></script>
+  <script src="assets/vendor/jspdf/jspdf.plugin.autotable.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage/storageService.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/utils/calculations.js"></script>
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/ui.js"></script>
+  <script src="js/models/userModel.js"></script>
+  <script src="js/models/categoryModel.js"></script>
+  <script src="js/models/transactionModel.js"></script>
+  <script src="js/models/budgetModel.js"></script>
+  <script src="js/services/userService.js"></script>
+  <script src="js/services/categoryService.js"></script>
+  <script src="js/services/transactionService.js"></script>
+  <script src="js/services/budgetService.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script src="js/services/reportService.js"></script>
+  <script src="js/services/exportService.js"></script>
+  <script src="js/seed/seedData.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/controllers/adminController.js"></script>
+</body>
+</html>

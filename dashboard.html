@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Panel Financiero</title>
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white app-navbar mb-4">
+    <div class="container-fluid px-3 px-md-4">
+      <span class="navbar-brand fw-bold">💰 Finanzas Personales</span>
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-muted small">Hola, <strong data-user-name>Usuario</strong></span>
+        <button class="btn btn-outline-danger btn-sm" data-action="logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-3 px-md-4 pb-5">
+    <ul class="nav nav-pills nav-section-tabs mb-4 gap-2" id="dashboard-tabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-resumen" type="button">Resumen</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-movimientos" type="button">Movimientos</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-categorias" type="button">Categorías</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-presupuesto" type="button">Presupuesto</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-estadisticas" type="button">Estadísticas</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- RESUMEN -->
+      <div class="tab-pane fade show active" id="tab-resumen">
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <div class="card summary-card h-100">
+              <div class="card-body d-flex align-items-center gap-3">
+                <div class="summary-icon bg-primary-subtle text-primary">⚖️</div>
+                <div>
+                  <div class="text-muted small">Balance total</div>
+                  <div class="h4 mb-0" id="summary-balance">$0.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="card summary-card h-100">
+              <div class="card-body d-flex align-items-center gap-3">
+                <div class="summary-icon bg-success-subtle text-success">⬆️</div>
+                <div>
+                  <div class="text-muted small">Ingresos totales</div>
+                  <div class="h4 mb-0" id="summary-income">$0.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="card summary-card h-100">
+              <div class="card-body d-flex align-items-center gap-3">
+                <div class="summary-icon bg-danger-subtle text-danger">⬇️</div>
+                <div>
+                  <div class="text-muted small">Gastos totales</div>
+                  <div class="h4 mb-0" id="summary-expense">$0.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOVIMIENTOS -->
+      <div class="tab-pane fade" id="tab-movimientos">
+        <div class="card table-card mb-3">
+          <div class="card-body">
+            <form id="filters-form" class="row g-2 align-items-end">
+              <div class="col-6 col-md-3">
+                <label class="form-label small">Desde</label>
+                <input type="date" class="form-control form-control-sm" id="filter-start-date">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label small">Hasta</label>
+                <input type="date" class="form-control form-control-sm" id="filter-end-date">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label small">Categoría</label>
+                <select class="form-select form-select-sm" id="filter-category">
+                  <option value="">Todas las categorías</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label small">Tipo</label>
+                <select class="form-select form-select-sm" id="filter-type">
+                  <option value="">Todos</option>
+                  <option value="income">Ingreso</option>
+                  <option value="expense">Gasto</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-1 d-flex gap-1">
+                <button type="submit" class="btn btn-primary btn-sm flex-fill">Filtrar</button>
+              </div>
+              <div class="col-12">
+                <button type="button" class="btn btn-link btn-sm p-0" id="btn-clear-filters">Limpiar filtros</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h6 fw-bold mb-0">Historial de movimientos</h2>
+              <button class="btn btn-primary btn-sm" id="btn-new-transaction">+ Nuevo movimiento</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Categoría</th>
+                    <th>Descripción</th>
+                    <th class="text-end">Monto</th>
+                    <th class="text-end">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORÍAS -->
+      <div class="tab-pane fade" id="tab-categorias">
+        <div class="card table-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h6 fw-bold mb-0">Mis categorías</h2>
+              <button class="btn btn-primary btn-sm" id="btn-new-category">+ Nueva categoría</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Origen</th>
+                    <th class="text-end">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="categories-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRESUPUESTO -->
+      <div class="tab-pane fade" id="tab-presupuesto">
+        <div class="row g-3">
+          <div class="col-12 col-lg-5">
+            <div class="card table-card h-100">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Definir presupuesto mensual (<span id="budget-month-label"></span>)</h2>
+                <form id="budget-form">
+                  <div class="mb-3">
+                    <label for="budget-amount" class="form-label">Monto del presupuesto</label>
+                    <input type="number" min="0" step="0.01" class="form-control" id="budget-amount" required placeholder="Ej: 1200">
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">Guardar presupuesto</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-7">
+            <div class="card table-card h-100">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Estado actual del presupuesto</h2>
+                <div class="row g-2 mb-3 text-center">
+                  <div class="col-4">
+                    <div class="text-muted small">Presupuesto</div>
+                    <div class="fw-semibold" id="budget-current-amount">$0.00</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted small">Gastado</div>
+                    <div class="fw-semibold" id="budget-current-spent">$0.00</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="text-muted small">Disponible</div>
+                    <div class="fw-semibold" id="budget-current-remaining">$0.00</div>
+                  </div>
+                </div>
+                <div class="progress mb-2">
+                  <div class="progress-bar" id="budget-progress-bar" role="progressbar" style="width: 0%">
+                    <span id="budget-current-percentage">0%</span>
+                  </div>
+                </div>
+                <div class="alert d-none" id="budget-alert-box" role="alert"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESTADÍSTICAS -->
+      <div class="tab-pane fade" id="tab-estadisticas">
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <div class="card table-card h-100">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Gastos del mes por categoría</h2>
+                <div class="chart-container">
+                  <canvas id="chart-expenses-by-category"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="card table-card h-100">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Ingresos vs. gastos (últimos 6 meses)</h2>
+                <div class="chart-container">
+                  <canvas id="chart-monthly-trend"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Movimiento -->
+  <div class="modal fade" id="transaction-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="transaction-form">
+          <div class="modal-header">
+            <h5 class="modal-title" id="transaction-modal-title">Nuevo movimiento</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="transaction-id">
+            <div class="mb-3">
+              <label class="form-label">Tipo</label>
+              <select class="form-select" id="transaction-type" required>
+                <option value="expense">Gasto</option>
+                <option value="income">Ingreso</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Categoría</label>
+              <select class="form-select" id="transaction-category" required></select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Monto</label>
+              <input type="number" min="0.01" step="0.01" class="form-control" id="transaction-amount" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Fecha</label>
+              <input type="date" class="form-control" id="transaction-date" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Descripción (opcional)</label>
+              <input type="text" class="form-control" id="transaction-description" maxlength="140">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Categoría -->
+  <div class="modal fade" id="category-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="category-form">
+          <div class="modal-header">
+            <h5 class="modal-title" id="category-modal-title">Nueva categoría</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="category-id">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="category-name" required maxlength="40">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Tipo</label>
+              <select class="form-select" id="category-type" required>
+                <option value="expense">Gasto</option>
+                <option value="income">Ingreso</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Color</label>
+              <input type="color" class="form-control form-control-color color-swatch-input" id="category-color" value="#0d6efd">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmación genérica -->
+  <div class="modal fade" id="confirm-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirmar acción</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" data-confirm-message>¿Está seguro?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" data-action="confirm-accept">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/chartjs/chart.umd.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage/storageService.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/utils/calculations.js"></script>
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/ui.js"></script>
+  <script src="js/models/userModel.js"></script>
+  <script src="js/models/categoryModel.js"></script>
+  <script src="js/models/transactionModel.js"></script>
+  <script src="js/models/budgetModel.js"></script>
+  <script src="js/services/userService.js"></script>
+  <script src="js/services/categoryService.js"></script>
+  <script src="js/services/transactionService.js"></script>
+  <script src="js/services/budgetService.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script src="js/services/reportService.js"></script>
+  <script src="js/seed/seedData.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/controllers/dashboardController.js"></script>
+</body>
+</html>

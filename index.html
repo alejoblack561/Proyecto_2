@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Finanzas Personales · Ingreso</title>
+  <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="card auth-card">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <div class="display-6 mb-1">💰</div>
+          <h1 class="h4 fw-bold mb-1">Sistema de Finanzas Personales</h1>
+          <p class="text-muted small mb-0">Controla tus ingresos, gastos y presupuesto en un solo lugar</p>
+        </div>
+
+        <ul class="nav nav-tabs nav-fill mb-4" id="auth-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-login-btn" data-bs-toggle="tab" data-bs-target="#tab-login" type="button" role="tab">Iniciar sesión</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-register-btn" data-bs-toggle="tab" data-bs-target="#tab-register" type="button" role="tab">Registrarse</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tab-login" role="tabpanel">
+            <form id="login-form" novalidate>
+              <div class="mb-3">
+                <label for="login-email" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="login-email" required placeholder="correo@ejemplo.com">
+              </div>
+              <div class="mb-3">
+                <label for="login-password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="login-password" required placeholder="••••••••">
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+            </form>
+
+            <div class="demo-credentials p-3 mt-4">
+              <div class="fw-semibold mb-1">Cuentas de demostración</div>
+              <div>Administrador: <code>admin@finanzas.com</code> / <code>Admin123</code></div>
+              <div>Usuario: <code>usuario@finanzas.com</code> / <code>Usuario123</code></div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="tab-register" role="tabpanel">
+            <form id="register-form" novalidate>
+              <div class="mb-3">
+                <label for="register-name" class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" id="register-name" required placeholder="Nombre y apellido">
+              </div>
+              <div class="mb-3">
+                <label for="register-email" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="register-email" required placeholder="correo@ejemplo.com">
+              </div>
+              <div class="mb-3">
+                <label for="register-password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="register-password" required placeholder="Mínimo 6 caracteres">
+              </div>
+              <div class="mb-3">
+                <label for="register-password-confirm" class="form-label">Confirmar contraseña</label>
+                <input type="password" class="form-control" id="register-password-confirm" required placeholder="Repita la contraseña">
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Crear cuenta</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage/storageService.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/utils/calculations.js"></script>
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/ui.js"></script>
+  <script src="js/models/userModel.js"></script>
+  <script src="js/models/categoryModel.js"></script>
+  <script src="js/models/transactionModel.js"></script>
+  <script src="js/models/budgetModel.js"></script>
+  <script src="js/services/userService.js"></script>
+  <script src="js/services/categoryService.js"></script>
+  <script src="js/services/transactionService.js"></script>
+  <script src="js/services/budgetService.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script src="js/services/reportService.js"></script>
+  <script src="js/seed/seedData.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/controllers/loginController.js"></script>
+</body>
+</html>
